@@ -1,7 +1,7 @@
 {
   "name": "mississippi-river-flow",
   "title": "Mississippi River Flow and Level at St. Louis",
-  "description": "How much water the Mississippi carries past St. Louis each day since 1862, and how high it stands since 1982. 2019 had the highest yearly flow since the US Geological Survey took over in 1933.",
+  "description": "How much water the Mississippi carries past St. Louis each day since 1861, and how high it stands since 1982. 2019 had the highest yearly flow since the US Geological Survey took over in 1933.",
   "keywords": [
     "mississippi river flow",
     "mississippi river level st louis",
@@ -383,8 +383,8 @@
     },
     {
       "name": "lowest-level",
-      "title": "In January 2026 the Mississippi at St. Louis fell to 4.5 feet below zero on the gauge, its lowest since 1989",
-      "description": "Lowest 8 am level in each year since 1983, in feet on the St. Louis gauge. Zero is a fixed mark, not the riverbed, so a level below zero doesn't mean an empty river. 2026 is to 22 December.",
+      "title": "The Mississippi at St. Louis fell to 4.5 feet below zero in January 2026, its lowest morning reading since 1989",
+      "description": "Lowest 8 am level in each year since 1983, in feet on the St. Louis gauge. Zero is a fixed mark, not the riverbed, so a level below zero doesn't mean an empty river. At other hours the river dipped slightly lower in 2003 and 2013. 2026 is to 22 December.",
       "resources": [
         "yearly"
       ],
