@@ -1,0 +1,566 @@
+{
+  "name": "mississippi-river-flow",
+  "title": "Mississippi River Flow and Level at St. Louis",
+  "description": "How much water the Mississippi carries past St. Louis each day since 1862, and how high it stands since 1982. 2019 had the highest yearly flow since the US Geological Survey took over in 1933.",
+  "keywords": [
+    "mississippi river flow",
+    "mississippi river level st louis",
+    "river stage",
+    "mississippi river discharge",
+    "st louis flood stage",
+    "1993 flood",
+    "low water mississippi",
+    "usgs 07010000"
+  ],
+  "licenses": [
+    {
+      "name": "US-PD",
+      "title": "U.S. Public Domain (work of the US federal government)",
+      "path": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits"
+    }
+  ],
+  "sources": [
+    {
+      "title": "US Geological Survey, National Water Information System, site 07010000",
+      "path": "https://waterdata.usgs.gov/monitoring-location/USGS-07010000/"
+    }
+  ],
+  "upkeep": {
+    "mode": "living",
+    "refresh": "monthly",
+    "workflow": ".github/workflows/update.yml",
+    "maxLagDays": 75,
+    "gate": {
+      "minRows": 166,
+      "key": "year",
+      "maxKeyLoss": 0,
+      "resources": {
+        "daily": {
+          "minRows": 60196,
+          "key": "date",
+          "maxKeyLoss": 0.001,
+          "dateField": "date"
+        }
+      }
+    }
+  },
+  "status": "monitored",
+  "resources": [
+    {
+      "path": "data/yearly.csv",
+      "name": "yearly",
+      "title": "Flow and level by year",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "year",
+            "type": "year",
+            "description": "Calendar year. The newest is unfinished.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "days_with_flow",
+            "type": "integer",
+            "description": "Days with a flow figure.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "mean_flow",
+            "type": "integer",
+            "description": "Average flow in cubic feet a second. Blank unless every day of the year has a figure."
+          },
+          {
+            "name": "lowest_flow",
+            "type": "integer",
+            "description": "Lowest daily flow, cubic feet a second."
+          },
+          {
+            "name": "lowest_flow_date",
+            "type": "date",
+            "description": "Day of the lowest flow (the first, if several)."
+          },
+          {
+            "name": "highest_flow",
+            "type": "integer",
+            "description": "Highest daily flow, cubic feet a second."
+          },
+          {
+            "name": "highest_flow_date",
+            "type": "date",
+            "description": "Day of the highest flow (the first, if several)."
+          },
+          {
+            "name": "days_with_level",
+            "type": "integer",
+            "description": "Days with a level reading."
+          },
+          {
+            "name": "lowest_level",
+            "type": "number",
+            "description": "Lowest 8 am level in feet. Blank if fewer than 300 days have a reading, except in the newest year."
+          },
+          {
+            "name": "lowest_level_date",
+            "type": "date",
+            "description": "Day of the lowest level."
+          },
+          {
+            "name": "highest_level",
+            "type": "number",
+            "description": "Highest 8 am level in feet."
+          },
+          {
+            "name": "highest_level_date",
+            "type": "date",
+            "description": "Day of the highest level."
+          },
+          {
+            "name": "days_at_flood_stage",
+            "type": "integer",
+            "description": "Mornings with a level of 30 feet or more."
+          },
+          {
+            "name": "measured_by",
+            "type": "string",
+            "description": "Who measured the flow. USGS took over in March 1933; earlier figures aren't comparable.",
+            "constraints": {
+              "required": true,
+              "enum": [
+                "before USGS",
+                "USGS from March",
+                "USGS"
+              ]
+            }
+          },
+          {
+            "name": "complete_flow_year",
+            "type": "string",
+            "description": "yes if every day of the year has a flow figure.",
+            "constraints": {
+              "required": true,
+              "enum": [
+                "yes",
+                "no"
+              ]
+            }
+          }
+        ],
+        "primaryKey": [
+          "year"
+        ]
+      }
+    },
+    {
+      "path": "data/daily.csv",
+      "name": "daily",
+      "title": "Flow and level by day",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "date",
+            "type": "date",
+            "description": "Day.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "flow_cubic_feet_per_second",
+            "type": "integer",
+            "description": "Average flow for the day, in cubic feet a second."
+          },
+          {
+            "name": "flow_status",
+            "type": "string",
+            "description": "approved, estimated (by USGS) or provisional (may change)."
+          },
+          {
+            "name": "river_level_feet",
+            "type": "number",
+            "description": "Level at 8 am, in feet on the St. Louis gauge. Can be below zero. From October 1982."
+          },
+          {
+            "name": "river_level_status",
+            "type": "string",
+            "description": "approved, estimated or provisional."
+          }
+        ],
+        "primaryKey": [
+          "date"
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "yearly-flow",
+      "title": "The Mississippi at St. Louis carried more water in 2019 than in any other year since 1934",
+      "description": "Average flow for each full year from 1934 to 2025. In 2019 it was 454,000 cubic feet a second, enough to fill five Olympic pools every second. The dashed line is the average for the whole period, 201,000. Years before 1934 are left out because the flow was measured in other ways until 1933.",
+      "resources": [
+        "yearly"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 380,
+        "transform": [
+          {
+            "calculate": "isDate(datum.year) ? utcyear(datum.year) : toNumber(datum.year)",
+            "as": "yr"
+          },
+          {
+            "calculate": "datum.mean_flow === null || datum.mean_flow === '' ? null : toNumber(datum.mean_flow) / 1000",
+            "as": "flow"
+          },
+          {
+            "filter": "datum.yr >= 1934 && isValid(datum.flow)"
+          },
+          {
+            "joinaggregate": [
+              {
+                "op": "mean",
+                "field": "flow",
+                "as": "avg"
+              }
+            ]
+          },
+          {
+            "calculate": "datum.yr + ': ' + format(datum.flow, '.0f') + ',000'",
+            "as": "lab"
+          }
+        ],
+        "encoding": {
+          "x": {
+            "field": "yr",
+            "type": "ordinal",
+            "title": null,
+            "axis": {
+              "values": [
+                1940,
+                1950,
+                1960,
+                1970,
+                1980,
+                1990,
+                2000,
+                2010,
+                2020
+              ],
+              "labelAngle": 0
+            }
+          },
+          "y": {
+            "field": "flow",
+            "type": "quantitative",
+            "title": "Average flow, thousand cubic feet a second",
+            "scale": {
+              "domain": [
+                0,
+                500
+              ]
+            },
+            "axis": {
+              "tickCount": 6
+            }
+          }
+        },
+        "layer": [
+          {
+            "mark": {
+              "type": "bar"
+            },
+            "encoding": {
+              "color": {
+                "condition": [
+                  {
+                    "test": "datum.yr === 2019",
+                    "value": "#2563eb"
+                  }
+                ],
+                "value": "#b6bcc6"
+              },
+              "tooltip": [
+                {
+                  "field": "yr",
+                  "title": "Year"
+                },
+                {
+                  "field": "flow",
+                  "type": "quantitative",
+                  "title": "Thousand cubic feet a second",
+                  "format": ".0f"
+                }
+              ]
+            }
+          },
+          {
+            "mark": {
+              "type": "rule",
+              "color": "#111827",
+              "strokeWidth": 1.3,
+              "strokeDash": [
+                5,
+                4
+              ]
+            },
+            "encoding": {
+              "x": null,
+              "y": {
+                "field": "avg",
+                "aggregate": "mean",
+                "type": "quantitative"
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.yr === 2019"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "dy": -9,
+              "dx": -14,
+              "fontSize": 12.5,
+              "fontWeight": "bold",
+              "color": "#2563eb"
+            },
+            "encoding": {
+              "text": {
+                "field": "lab"
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.yr === 1993"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "dy": -9,
+              "fontSize": 12.5,
+              "color": "#374151"
+            },
+            "encoding": {
+              "text": {
+                "field": "lab"
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.yr === 1973"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "dy": -9,
+              "fontSize": 12.5,
+              "color": "#374151"
+            },
+            "encoding": {
+              "text": {
+                "field": "lab"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "lowest-level",
+      "title": "In January 2026 the Mississippi at St. Louis fell to 4.5 feet below zero on the gauge, its lowest since 1989",
+      "description": "Lowest 8 am level in each year since 1983, in feet on the St. Louis gauge. Zero is a fixed mark, not the riverbed, so a level below zero doesn't mean an empty river. 2026 is to 22 December.",
+      "resources": [
+        "yearly"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 360,
+        "transform": [
+          {
+            "calculate": "isDate(datum.year) ? utcyear(datum.year) : toNumber(datum.year)",
+            "as": "yr"
+          },
+          {
+            "calculate": "datum.lowest_level === null || datum.lowest_level === '' ? null : toNumber(datum.lowest_level)",
+            "as": "low"
+          },
+          {
+            "filter": "datum.yr >= 1983 && isValid(datum.low)"
+          },
+          {
+            "calculate": "datum.yr + ': ' + (datum.low < 0 ? '−' : '') + format(abs(datum.low), '.1f')",
+            "as": "lab"
+          }
+        ],
+        "encoding": {
+          "x": {
+            "field": "yr",
+            "type": "ordinal",
+            "title": null,
+            "axis": {
+              "values": [
+                1985,
+                1990,
+                1995,
+                2000,
+                2005,
+                2010,
+                2015,
+                2020,
+                2025
+              ],
+              "labelAngle": 0,
+              "offset": 0
+            }
+          },
+          "y": {
+            "field": "low",
+            "type": "quantitative",
+            "title": "Lowest level in the year, feet on the gauge",
+            "scale": {
+              "domain": [
+                -7,
+                10
+              ],
+              "nice": false
+            },
+            "axis": {
+              "values": [
+                -6,
+                -4,
+                -2,
+                0,
+                2,
+                4,
+                6,
+                8,
+                10
+              ]
+            }
+          }
+        },
+        "layer": [
+          {
+            "mark": {
+              "type": "bar"
+            },
+            "encoding": {
+              "color": {
+                "condition": [
+                  {
+                    "test": "datum.yr === 2026",
+                    "value": "#d97706"
+                  },
+                  {
+                    "test": "datum.yr === 1989",
+                    "value": "#111827"
+                  }
+                ],
+                "value": "#b6bcc6"
+              },
+              "tooltip": [
+                {
+                  "field": "yr",
+                  "title": "Year"
+                },
+                {
+                  "field": "low",
+                  "type": "quantitative",
+                  "title": "Lowest level, feet",
+                  "format": ".1f"
+                }
+              ]
+            }
+          },
+          {
+            "mark": {
+              "type": "rule",
+              "color": "#4b5563"
+            },
+            "encoding": {
+              "x": null,
+              "y": {
+                "datum": 0
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.yr === 2026"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "dy": 12,
+              "align": "right",
+              "dx": 8,
+              "fontSize": 12.5,
+              "fontWeight": "bold",
+              "color": "#b45309"
+            },
+            "encoding": {
+              "text": {
+                "field": "lab"
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.yr === 1989"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "dy": 12,
+              "fontSize": 12.5,
+              "fontWeight": "bold",
+              "color": "#111827"
+            },
+            "encoding": {
+              "text": {
+                "field": "lab"
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.yr === 2019"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "dy": -9,
+              "fontSize": 12.5,
+              "color": "#374151"
+            },
+            "encoding": {
+              "text": {
+                "field": "lab"
+              }
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

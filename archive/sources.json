@@ -1,0 +1,25 @@
+{
+  "retrieved": "2026-12-23",
+  "userAgent": "datahub-commons-refresh/1.0 (+https://github.com/datasets)",
+  "files": [
+    {
+      "name": "daily.csv",
+      "url": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/daily/items?monitoring_location_id=USGS-07010000",
+      "series": {
+        "flow": {
+          "parameter": "00060",
+          "statistic": "00003",
+          "unit": "ft^3/s"
+        },
+        "level": {
+          "parameter": "00065",
+          "statistic": "30800",
+          "unit": "ft"
+        }
+      },
+      "rows": 60256,
+      "bytes": 1986785,
+      "sha256": "0daebeb8bf793d257cb96ae9af2aa5e2b52a7a24cf934dee33ff9d6f8b68e533"
+    }
+  ]
+}
